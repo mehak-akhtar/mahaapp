@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_rounded_top_white">
+
+    <!-- Top Brown Background -->
+    <View
+        android:id="@+id/topBrownHeader"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_rounded_top_brown"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- White drag handle -->
+    <View
+        android:id="@+id/dragHandle"
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:background="@color/white"
+        android:layout_marginTop="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Circular Logo -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:src="@drawable/logo"
+        android:scaleType="centerCrop"
+        android:background="@color/brand_background"
+        app:shapeAppearanceOverlay="@style/CircleImageView"
+        app:layout_constraintBottom_toBottomOf="@id/topBrownHeader"
+        app:layout_constraintTop_toTopOf="@id/topBrownHeader"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- White Content Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp"
+        app:layout_constraintTop_toBottomOf="@id/topBrownHeader">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvOtpTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OTP Verification"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvOtpSubtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="We've sent an OTP to your email"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOtpTitle"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <!-- 6 OTP Boxes Layout -->
+        <LinearLayout
+            android:id="@+id/llOtpContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="6"
+            android:layout_marginTop="32dp"
+            app:layout_constraintTop_toBottomOf="@id/tvOtpSubtitle">
+
+            <EditText android:id="@+id/otp1" style="@style/OtpBoxStyle" />
+            <EditText android:id="@+id/otp2" style="@style/OtpBoxStyle" />
+            <EditText android:id="@+id/otp3" style="@style/OtpBoxStyle" />
+            <EditText android:id="@+id/otp4" style="@style/OtpBoxStyle" />
+            <EditText android:id="@+id/otp5" style="@style/OtpBoxStyle" />
+            <EditText android:id="@+id/otp6" style="@style/OtpBoxStyle" />
+        </LinearLayout>
+
+        <!-- Resend Timer Text -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Resend OTP in 60 sec(s)"
+            android:textColor="@color/black"
+            android:layout_marginTop="32dp"
+            app:layout_constraintTop_toBottomOf="@id/llOtpContainer"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <!-- Confirm Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConfirmOtp"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Confirm"
+            android:textSize="18sp"
+            android:backgroundTint="@color/primary_brown"
+            app:cornerRadius="12dp"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@+id/tvTimer" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
