@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "318349992805",
+    "project_id": "zeedonutz-d65e7",
+    "storage_bucket": "zeedonutz-d65e7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:318349992805:android:7b103edadfd8cf3581b78c",
+        "android_client_info": {
+          "package_name": "com.maha.zeedonutz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtp_hgVCjP3LJCkrciGzQ_JMcJJvvv7cQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
